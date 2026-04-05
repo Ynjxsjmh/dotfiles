@@ -1,7 +1,7 @@
 #!/bin/zsh
 
 if [[ "${_SOURCED_PROFILE}" != 'yes' ]]; then
-  emulate sh -c "${HOME}/.profile"
+  emulate sh -c ". ${HOME}/.profile"
 fi
 
 export _SOURCED_ZSH_ZPROFILE='yes'
