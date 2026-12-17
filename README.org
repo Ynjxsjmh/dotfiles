@@ -210,6 +210,8 @@ man terminator_config
 | window_name   | #W            | Name of window                            |
 |               | ##            | A literal ‘#’                             |
 
+To copy text from tmux buffer, use Shift + left mouse to select text and right click to enable popup menu.
+
 *** Introduction
 
 This setting remaps prefix key to =`= by =set-option -g prefix `=. After you are familiar with this binding, if you are on a remote box, you can simply do a =c-b := and type it.
@@ -361,6 +363,8 @@ $ sudo wget https://raw.githubusercontent.com/zsh-users/antigen/v2.2.3/bin/antig
 # On Arch
 $ yay -S antigen-git
 #+END_SRC
+
+Use =chsh -s $(which zsh)= to set zsh as default shell.
 
 ZSH loads the following files in order.
 =$ZDOTDIR= is used instead of =$HOME= if set.
