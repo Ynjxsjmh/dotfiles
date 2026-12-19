@@ -1,5 +1,12 @@
 [theme]
 name = "solarized-light"
-auto_switch = true
-light_name = "solarized-light"
-dark_name = "solarized"
+auto_switch = false
+
+# Improve contrast on selected rows and inactive tabs.
+[theme.custom]
+active_row_bg = "#eee8d5"
+selection_bg = "#eee8d5"
+surface_dim = "#eee8d5"
+text = "#586e75"
+overlay0 = "#405b63"
+overlay1 = "#36535b"
