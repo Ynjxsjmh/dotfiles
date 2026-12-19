@@ -52,6 +52,9 @@ window:
   # Spread additional padding evenly around the terminal content.
   #dynamic_padding: false
 
+  # Keep resizes aligned to terminal cell boundaries so width changes stay predictable.
+  resize_increments: true
+
   # Window decorations
   #
   # Values for `decorations`:
