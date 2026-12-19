@@ -13,9 +13,21 @@
 #+FILETAGS: ::
 
 
-* stow -t /etc etc
+* stow -t /etc
 
-=pacman.conf=: pacman package manager configuration file. To use repos in archlinuxcn, you need to import PGP Keys from archlinuxcn:
+Common =/etc= configuration:
+
+#+BEGIN_SRC bash
+$ stow -t /etc etc
+#+END_SRC
+
+Ubuntu/Debian only need =etc=. Arch Linux should also stow the Arch-specific =etc-arch= package:
+
+#+BEGIN_SRC bash
+$ stow -t /etc etc-arch
+#+END_SRC
+
+=etc-arch/pacman.conf=: Arch Linux pacman package manager configuration file. To use repos in archlinuxcn, you need to import PGP Keys from archlinuxcn:
 
 #+BEGIN_SRC bash
 $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
