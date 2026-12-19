@@ -4,3 +4,33 @@ alternate_screen = "never"
 [tui.keymap.editor]
 move_up = ["up", "ctrl-p"]
 move_down = ["down", "ctrl-n"]
+
+# ---------------------------------------------------------------------------
+# 排查说明：本文件末尾可能自己长出一段 [hooks.state]
+#
+# 为什么加载要带 --profile dotfiles（本文件存在的意义，见 commit 6841b98）：
+#           codex 自己的 ~/.config/codex/config.toml 会被 codex 回写（provider、
+#           project trust 等），属于「App 会回写的文件」，按 AGENTS.md 不变式 3
+#           不能 stow；但手写、且希望跨设备一致的 TUI 底设置，也要进 dotfiles
+#           仓库、随仓库走。于是把这些底设置单独放进本文件，stow 它，再用
+#           --profile dotfiles 让 codex 把它叠在 base 之上加载：底进 git，
+#           config.toml 保持本机。
+#
+# 根本原因（这个设计的副作用）：codex 只把持久化配置写进「本次运行生效的
+#           user config」，而 --profile 把它指到了本文件——所以凡是 codex
+#           要落盘的配置改动都会写进这里、把仓库弄脏（hook trust 只是其中一种，
+#           project trust、TUI 状态等同理）。只有不带 --profile 运行，
+#           写入才会落到本机的 ~/.config/codex/config.toml。
+#
+# 这次的具体触发：herdr 集成界面里按回车 = `integration install`，它会重写
+#           ~/.config/codex/hooks.json（并装 herdr-agent-state.sh、在
+#           ~/.config/codex/config.toml 里开 [features] hooks = true）。
+#           hooks.json 内容一变，codex 存下的 trusted_hash 就对不上，
+#           于是重新征求 hook 信任，把新的 trusted_hash 写进本文件。
+#
+# 解决：把那段 [hooks.state] 手动同步到 ~/.config/codex/config.toml（本机、
+#       不进 stow；base 永远被读、profile 只覆盖同名键，所以放那儿一样生效），
+#       然后 `git checkout -- config/.config/codex/dotfiles.config.toml`
+#       清掉本文件里的脏改动。
+#       根治则是去掉 --profile，把上面那 4 行底设置改成 codex() 里的 -c 参数。
+# ---------------------------------------------------------------------------

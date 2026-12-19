@@ -47,7 +47,7 @@
 
 1. `theme/` 里只放颜色和主题选择，任何键位、行为、provider 等设置都不许进。
 2. 非配色设置只在 `config` 包出现一次。
-3. **App 会回写的文件不进 stow**：pi 的 `settings.json` / `auth.json` / `sessions/` / `models.json` / `git/`；
+3. **App 会回写的文件不进 stow**：pi 的 `settings.json` / `auth.json` / `sessions/` / `models.json` / `git/`（以及 herdr 集成装进 `extensions/` 的 `herdr-agent-state.ts`）；
    codex 的运行时 `config.toml`、`auth.json`、`*.sqlite*`、`sessions`、`history.jsonl`；herdr 的运行时 `config.toml` 和会话状态。只 stow 手写的底。
 4. `~/.config/theme/current` 是唯一的本机可变指针，脚本维护，**不进 git**。
 5. 主题操作后 `git -C ~/dotfiles status --short` 不应出现**新**的生成物。
@@ -89,6 +89,8 @@ git -C ~/dotfiles status --short               # 期望：无新增生成物
 
 - **必须 `--no-folding`**：`~/.config/theme` 要建成「真目录 + 逐文件软链」，`current` 才能和 stow 的软链共存。
 - **App 会回写运行配置**：codex 的 `~/.config/codex/config.toml` 和 herdr 的 `~/.config/herdr/config.toml` 保持为本机文件。不要把它们 stow 进仓库。
+  codex 以 `--profile dotfiles` 加载时，本次运行的 user config 就是被 stow 的 `dotfiles.config.toml`，**所有**持久化配置写入都会落到它（hook trust 只是其中一种）；当前 trust 放在本机 `config.toml` 里，哈希变化（如 herdr 重装集成后）codex 会重新写 profile，`git checkout` 掉即可。详见 `config/.config/codex/dotfiles.config.toml` 末尾的排查说明。
+- **herdr 集成安装会写 App 目录**：herdr 集成界面按回车 = `integration install`，会给 pi 写 `~/.config/pi/extensions/herdr-agent-state.ts`、给 codex 写 `hooks.json` + `herdr-agent-state.sh`。若对应目录被 stow 折叠成整目录软链，文件会直接落进仓库。所以 `~/.config/pi/extensions` 等可能被 App 写入的目录必须是「真目录 + 逐文件软链」（`--no-folding`）。
 - **Herdr 设置菜单会写本机配置**：下次切主题时，`apply-herdr.sh` 用 dotfiles 的底和色覆盖本机配置。要保留菜单里的设置，先同步到 `config/.config/herdr/dotfiles.config.toml`；配色改动同步到对应主题的 `herdr.toml`。
 - **codex 是 standalone 安装**：`~/.local/bin/codex` 与 `~/.config/codex/packages/standalone/current` 是指向绝对路径的软链；改 `CODEX_HOME` / 搬目录后要同步修（`current` 用相对链）。
 - **`~/.config/pi`、`~/.config/codex` 是混合目录**：既有 stow 的底文件（软链），也有 App 运行时状态（真实文件）；stow 只碰 repo 里存在的路径。
