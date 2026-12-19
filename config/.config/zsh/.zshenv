@@ -9,6 +9,7 @@ autoload -Uz extract
 autoload -Uz theme
 autoload -Uz codex
 autoload -Uz reboot
+autoload -Uz space
 
 emulate sh -c ". ${HOME}/.profile"
 

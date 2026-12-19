@@ -1,0 +1,63 @@
+#!/bin/zsh
+
+# space — 磁盘空间一眼清。
+#
+#   space              整机模式：列出本地真实文件系统，再看 / 下谁最占地方
+#   space -m           只看文件系统（秒回，不遍历 /）
+#   space /var/log     单路径模式：这目录所在盘剩多少 + 它下面谁最占地方
+#   space -n 20 ~      改 Top N（默认 10）
+#
+# 为什么 df 在前、du 在后：df 读超级块，O(1)；du 要遍历目录树，慢。
+# 先给「还剩多少」的结论，再慢慢算「谁占的」。
+#
+# 注意 df 只能回答「所在分区」剩多少，目录本身没有配额概念。
+# du 一律加 -x 不跨文件系统，否则挂进来的另一块盘 / NFS / overlay
+# 会让 du 的数字和 df 对不上。
+
+function space() {
+  local n=10 mounts_only=0
+  while [[ $1 == (-*) ]]; do
+    case $1 in
+      (-n|--top)    n=$2; shift 2 ;;
+      (-m|--mounts) mounts_only=1; shift ;;
+      (--)          shift; break ;;
+      (*)           print -u2 "space: 未知选项 $1"; return 2 ;;
+    esac
+  done
+
+  # 伪文件系统和网络文件系统不算「系统还剩多少」，全部排除。
+  # command 前缀：aliases.zsh 里有 df/du 别名，而 zsh 在函数定义时就展开别名，
+  # 不绕开会让 `du` 变成 `du -c -h`，多出一行重复的 total。
+  local -a df_opts=(-h -l -x tmpfs -x devtmpfs -x squashfs -x efivarfs -x overlay)
+
+  if (( $# == 0 )); then
+    print -P "%B== 整机文件系统（本地真实设备）==%b"
+    command df $df_opts 2>/dev/null || command df -h
+
+    (( mounts_only )) && return 0
+
+    print
+    print -P "%B== / 下占用 Top${n} ==%b  %F{yellow}统计中，Ctrl-C 可中断；非 root 时部分目录不可读，数字偏小%f"
+    command du -xhd1 / 2>/dev/null | sort -hr | head -n $((n + 1))
+    return 0
+  fi
+
+  local p=$1
+  if [[ ! -e $p ]]; then
+    print -u2 "space: 路径不存在：$p"
+    return 1
+  fi
+
+  print -P "%B== 所在文件系统 ==%b"
+  # --output 在老 util-linux 上可能不支持，退回完整的 df 输出。
+  command df -h --output=source,size,used,avail,pcent,target "$p" 2>/dev/null \
+    || command df -h "$p"
+
+  # 指向单个文件时没有子目录可列。
+  [[ -f $p ]] && return 0
+
+  print
+  print -P "%B== 占用 Top${n}：$p ==%b"
+  # du 的第一行是目录自身总计，所以取 n+1 行。
+  command du -xhd1 "$p" 2>/dev/null | sort -hr | head -n $((n + 1))
+}
