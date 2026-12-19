@@ -1,5 +1,14 @@
 {
-  "tui.editor.historyPrevious": "ctrl+p",
-  "tui.editor.historyNext": "ctrl+n",
+  "_comment": [
+    "说明：JSON 不支持注释，下面这个 _comment 是伪注释键，pi 会忽略它、不会当作键位。",
+    "模型切换：ctrl+p 原本是 app.model.cycleForward（切到下一个模型），",
+    "  现在因为 ctrl+p 改成和 ↑ 一样只纯移动光标，所以用 \"app.model.cycleForward\": [] 把它清空了。",
+    "  于是切模型现在只剩 shift+ctrl+p = app.model.cycleBackward（切到上一个模型）。",
+    "  想恢复 ctrl+p 切模型，就删掉 \"app.model.cycleForward\": [] 那行（但 ctrl+p 会被抢走，不再移动光标）。"
+  ],
+  "tui.editor.cursorUp": ["up", "ctrl+p"],
+  "tui.editor.cursorDown": ["down", "ctrl+n"],
+  "tui.editor.historyPrevious": "ctrl+up",
+  "tui.editor.historyNext": "ctrl+down",
   "app.model.cycleForward": []
 }
