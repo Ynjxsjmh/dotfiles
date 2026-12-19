@@ -44,6 +44,17 @@ $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 If you already have =.profile= in home directory, =stow bash= will fail. Remove the original =.profile= or use =--adopt= option.
 
 * stow config
+
+=config= holds the shared user-space configuration. =config-arch= and
+=config-debian= hold distro-specific fragments that =.zshrc= sources when they
+have been stowed. Bootstrap selects the right one automatically, but if you
+restow by hand, run only the matching one:
+
+#+BEGIN_SRC bash
+$ stow -t "$HOME" config-arch
+$ stow -t "$HOME" config-debian
+#+END_SRC
+
 ** fontconfig
 
 Use =man fonts-conf= to see configuration file format. After finishing editing ~$HOME/.config/fontconfig/fonts.conf~, to apply changes, you may need to do one of the following:

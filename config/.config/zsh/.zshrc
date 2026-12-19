@@ -32,9 +32,12 @@ source "${ZDOTDIR}/plugins/plugins-config"
 [[ ! -f ${ZDOTDIR}/.p10k.zsh ]] || source ${ZDOTDIR}/.p10k.zsh
 
 source "${ZDOTDIR}/aliases.zsh"
-source "${ZDOTDIR}/distro-debian.zsh"
-source "${ZDOTDIR}/distro-arch.zsh"
+# Load whichever distro-specific fragment has been stowed.
+for distro_zsh in "${ZDOTDIR}/distro-debian.zsh" "${ZDOTDIR}/distro-arch.zsh"; do
+  [[ -r "$distro_zsh" ]] && source "$distro_zsh"
+done
 
 if external-command-exists zoxide; then
   eval "$(zoxide init zsh)"
 fi
+

@@ -1,9 +1,4 @@
-
-# Arch Linux specific functionality
-
-if ! is-distro-arch; then
-  return
-fi
+# Arch Linux specific aliases.
 
 alias S='sudo pacman -S'
 alias Syu='sudo pacman -Sy archlinux-keyring && sudo pacman -Syu'

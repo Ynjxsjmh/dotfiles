@@ -8,20 +8,23 @@ if [ "$(id -u)" -eq 0 ]; then
   exit 1
 fi
 
-stow --no-folding --restow -d "$repo_root" -t "$HOME" home config
-
 if [ -r /etc/os-release ]; then
   # shellcheck disable=SC1091
   . /etc/os-release
 fi
 
+home_packages=(home config)
+etc_packages=(etc)
+
+if [ "${ID:-}" = "arch" ] || [[ " ${ID_LIKE:-} " == *" arch "* ]]; then
+  home_packages+=(config-arch)
+  etc_packages+=(etc-arch)
+elif [ "${ID:-}" = "ubuntu" ] || [ "${ID:-}" = "debian" ] || [[ " ${ID_LIKE:-} " == *" ubuntu "* ]] || [[ " ${ID_LIKE:-} " == *" debian "* ]]; then
+  home_packages+=(config-debian)
+fi
+
+stow --no-folding --restow -d "$repo_root" -t "$HOME" "${home_packages[@]}"
 if [ "${ID:-}" = "ubuntu" ]; then
   "$repo_root/scripts/ubuntu-sources.sh"
 fi
-
-if [ "${ID:-}" = "arch" ] || [[ " ${ID_LIKE:-} " == *" arch "* ]]; then
-  # Arch-specific /etc files live under etc-arch.
-  sudo env PATH="$PATH" stow --no-folding --restow -d "$repo_root" -t / etc etc-arch
-else
-  sudo env PATH="$PATH" stow --no-folding --restow -d "$repo_root" -t / etc
-fi
+sudo env PATH="$PATH" stow --no-folding --restow -d "$repo_root" -t / "${etc_packages[@]}"

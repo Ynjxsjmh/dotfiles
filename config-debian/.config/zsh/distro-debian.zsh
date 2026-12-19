@@ -1,9 +1,4 @@
-
-# Debian stuff
-
-if ! is-distro-debian-like; then
-  return
-fi
+# Debian/Ubuntu-specific aliases.
 
 if [[ -r /opt/ros/noetic/setup.zsh ]]; then
   source /opt/ros/noetic/setup.zsh
