@@ -1,0 +1,25 @@
+# Keep GNU Stow from linking repository metadata and generated local state.
+RCS
+.+,v
+
+CVS
+\.cvsignore
+
+\.svn
+_darcs
+\.hg
+
+\.git
+\.gitignore
+
+.+~
+\#.*\#
+\.\#.*
+
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+.*\.zwc
+\.histfile
+\.zcompdump
