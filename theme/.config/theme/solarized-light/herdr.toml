@@ -1,0 +1,17 @@
+[theme]
+name = "catppuccin-latte"
+
+[theme.custom]
+sidebar_bg = "#f8f1df"
+active_row_bg = "#dce8e3"
+selection_bg = "#c9dcdf"
+panel_bg = "#fdf6e3"
+text = "#586e75"
+subtext0 = "#405b63"
+surface_dim = "#586e75"
+overlay0 = "#405b63"
+overlay1 = "#586e75"
+accent = "#2aa198"
+red = "#dc322f"
+green = "#859900"
+yellow = "#b58900"

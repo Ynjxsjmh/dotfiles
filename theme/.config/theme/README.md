@@ -9,6 +9,7 @@ theme — 终端与 TUI 配色统一切换
   pi.json             pi 主题（name 固定为 "current"，经 themes 目录加载）
   gnome-terminal.conf 供 apply.sh 写 gsettings 的数据
   codex.conf          供 zsh 的 codex 包装函数读取（CODEX_THEME=<内置主题名>）
+  herdr.toml          由 apply-herdr.sh 与 config 包中的 Herdr 底文件合并为本机 config.toml
 
 用法：theme [名字|current]
 

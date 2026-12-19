@@ -95,7 +95,7 @@ if [[ ! -d "$root/$name" ]]; then
   exit 1
 fi
 
-# 1) 切换指针：alacritty / tmux / pi / codex 都靠它解析当前主题
+# 1) 切换指针：支持按当前主题查找各 App 的颜色文件
 ln -sfn "$name" "$root/current"
 
 # 2) gnome-terminal：没有 include，只能写 gsettings
@@ -105,6 +105,8 @@ if [[ -f "$root/$name/gnome-terminal.conf" ]]; then
   source "$root/$name/gnome-terminal.conf"
   apply_gnome_terminal
 fi
+
+"$(dirname "${BASH_SOURCE[0]}")/apply-herdr.sh" "$root"
 
 # 3) 重载
 reload_tmux
