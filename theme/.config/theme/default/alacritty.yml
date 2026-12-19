@@ -1,0 +1,4 @@
+# default 主题：不覆盖任何颜色。
+#
+# 这个文件被 ~/.config/alacritty/alacritty.yml 通过 import 引入；
+# 留空（仅注释）即不注入 colors，alacritty 回落到编译内置的出厂调色板。

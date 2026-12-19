@@ -6,6 +6,8 @@ path=("${HOME}/.local/bin" $path)
 fpath=("${ZDOTDIR}/functions" $fpath)
 autoload -Uz external-command-exists
 autoload -Uz extract
+autoload -Uz theme
+autoload -Uz codex
 
 emulate sh -c ". ${HOME}/.profile"
 

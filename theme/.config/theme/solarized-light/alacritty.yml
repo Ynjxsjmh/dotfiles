@@ -1,0 +1,27 @@
+# Solarized Light —— 由主配置 import，只提供颜色，不含任何非配色设置。
+colors:
+  draw_bold_text_with_bright_colors: true
+  primary:
+    background: '#fdf6e3' # base3
+    foreground: '#657b83' # base00
+  cursor:
+    text: '#fdf6e3' # base3
+    cursor: '#657b83' # base00
+  normal:
+    black: '#073642' # base02
+    red: '#dc322f'
+    green: '#859900'
+    yellow: '#b58900'
+    blue: '#268bd2'
+    magenta: '#d33682'
+    cyan: '#2aa198'
+    white: '#eee8d5' # base2
+  bright:
+    black: '#002b36' # base03
+    red: '#cb4b16' # orange
+    green: '#586e75' # base01
+    yellow: '#657b83' # base00
+    blue: '#839496' # base0
+    magenta: '#6c71c4' # violet
+    cyan: '#93a1a1' # base1
+    white: '#fdf6e3' # base3

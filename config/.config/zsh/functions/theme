@@ -1,0 +1,13 @@
+#!/bin/zsh
+
+# theme — 终端与 TUI 配色统一切换（见 ~/.config/theme/README.md）。
+function theme() {
+  local apply="${XDG_CONFIG_HOME:-$HOME/.config}/theme/apply.sh"
+  if [[ ! -x "$apply" ]]; then
+    print -u2 "theme: 找不到 $apply（先运行 bootstrap.sh 或 stow theme）"
+    return 127
+  fi
+  "$apply" "$@"
+}
+
+theme "$@"

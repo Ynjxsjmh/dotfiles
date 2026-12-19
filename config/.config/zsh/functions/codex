@@ -1,0 +1,31 @@
+#!/bin/zsh
+
+# codex — 按当前配色主题设置 codex 的 TUI 主题。
+#
+# 主题目录里的 codex.conf 提供 CODEX_THEME（codex 内置主题名）。
+# 不用 `codex -p <名字>`：那个只认 $CODEX_HOME/<名字>.config.toml，会把主题
+# 文件塞进 ~/.config/codex；这里改用 `-c tui.theme=`，codex 目录保持干净。
+function codex() {
+  # 没装 codex 就不包装，交给 shell 正常报 “command not found”。
+  if (( ! ${+commands[codex]} )); then
+    command codex "$@"
+    return
+  fi
+
+  local theme_root conf
+  theme_root="${XDG_CONFIG_HOME:-$HOME/.config}/theme"
+  conf="$theme_root/current/codex.conf"
+  if [[ -r "$conf" ]]; then
+    local CODEX_THEME=""
+    # shellcheck disable=SC1090
+    source "$conf"
+    if [[ -n "$CODEX_THEME" ]]; then
+      command codex -c "tui.theme=\"$CODEX_THEME\"" "$@"
+      return
+    fi
+  fi
+
+  command codex "$@"
+}
+
+codex "$@"

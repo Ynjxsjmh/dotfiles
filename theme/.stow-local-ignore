@@ -1,0 +1,9 @@
+# Keep GNU Stow from linking repository metadata and local backups.
+\.git
+\.gitignore
+
+.+~
+\#.*\#
+\.\#.*
+
+\.bak\..*

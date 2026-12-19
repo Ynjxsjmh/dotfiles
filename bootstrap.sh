@@ -13,7 +13,7 @@ if [ -r /etc/os-release ]; then
   . /etc/os-release
 fi
 
-home_packages=(home config)
+home_packages=(home config theme)
 etc_packages=(etc)
 
 if [ "${ID:-}" = "arch" ] || [[ " ${ID_LIKE:-} " == *" arch "* ]]; then
@@ -60,6 +60,12 @@ elif [ "${ID:-}" = "ubuntu" ] || [ "${ID:-}" = "debian" ] || [[ " ${ID_LIKE:-} "
 fi
 
 stow --no-folding --stow -d "$repo_root" -t "$HOME" "${home_packages[@]}"
+
+# 初始化配色主题指针（已存在则不覆盖用户当前选择）。
+if [ -x "$HOME/.config/theme/apply.sh" ] && [ ! -e "$HOME/.config/theme/current" ]; then
+  "$HOME/.config/theme/apply.sh" default || true
+fi
+
 if [ "${ID:-}" = "ubuntu" ]; then
   "$repo_root/scripts/ubuntu-sources.sh"
 fi
