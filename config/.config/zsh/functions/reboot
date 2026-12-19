@@ -1,0 +1,54 @@
+#!/bin/zsh
+
+# reboot — 重启前先亮明是哪台机器，留 10 秒反悔时间。
+# 常在 ssh 到别的机器后手滑重启了本机：现在会先打印主机名/IP，
+# 倒计时中按 n / q / ESC 取消，按 y 立即重启，Ctrl-C 同样可以取消。
+# `reboot -y` 跳过等待；非交互场景（脚本、管道）直接把参数透传给真 reboot。
+function reboot() {
+  local delay=10
+  if [[ $1 == (-y|--yes) ]]; then
+    shift
+    delay=0
+  fi
+
+  if (( delay == 0 )) || [[ ! -t 0 || ! -t 1 ]]; then
+    command reboot "$@"
+    return $?
+  fi
+
+  local host=${HOST:-$(uname -n)} ip line
+  ip=$(hostname -I 2>/dev/null | awk '{print $1}')
+  line="!! 即将重启机器：${host}"
+  [[ -n $ip ]] && line+=" ($ip)"
+  [[ -n $SSH_CONNECTION ]] && line+="（你正 ssh 登录在这台机器上）"
+
+  print
+  print -P "%F{red}%B${line}%b%f"
+  print -P "   用户 ${USER}，时间 $(date '+%F %T')"
+  print -P "   %F{cyan}${delay} 秒后执行 sudo reboot；倒计时中按 n 取消、y 立即执行、Ctrl-C 也可取消%f"
+  print
+
+  local i key
+  # 倒计时放在子 shell 里：Ctrl-C 打断子 shell 时它会返回非 0，
+  # 父 shell 据此取消，多一层保险，避开「以为取消了却真的重启」。
+  if (
+    for i in {$delay..1}; do
+      print -nP "\r   %F{yellow}%B${i}%b%f 秒后重启… "
+      if read -k 1 -t 1 -s key; then
+        case $key in
+          ([nNqQ$'\e']) print -P "\r%F{green}已取消，${host} 不会重启。%f            "; exit 1 ;;
+          ([yY])        print -P "\r%F{red}已确认，立即重启 ${host}。%f            "; exit 0 ;;
+        esac
+      fi
+    done
+    exit 0
+  ); then
+    print
+    sudo reboot "$@"
+  else
+    print
+    return 1
+  fi
+}
+
+reboot "$@"

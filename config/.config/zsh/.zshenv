@@ -8,6 +8,7 @@ autoload -Uz external-command-exists
 autoload -Uz extract
 autoload -Uz theme
 autoload -Uz codex
+autoload -Uz reboot
 
 emulate sh -c ". ${HOME}/.profile"
 
