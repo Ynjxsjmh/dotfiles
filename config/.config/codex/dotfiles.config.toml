@@ -1,0 +1,6 @@
+[tui]
+alternate_screen = "never"
+
+[tui.keymap.editor]
+move_up = ["up", "ctrl-p"]
+move_down = ["down", "ctrl-n"]
