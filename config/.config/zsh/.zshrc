@@ -28,6 +28,20 @@ source ~/.antigen/antigen.zsh
 antigen init ${ZDOTDIR}/.antigenrc
 source "${ZDOTDIR}/plugins/plugins-config"
 
+# `antigen use oh-my-zsh` pulls in oh-my-zsh's lib/history.zsh, which runs
+# `setopt share_history`: every command is appended to $HISTFILE immediately and
+# the file is re-read before each history lookup, so the up-arrow in one terminal
+# also walks through commands typed in other terminals. Turn the sharing off but
+# keep the immediate appending, otherwise zsh falls back to writing its whole
+# in-memory list at exit and clobbers the commands recorded by other shells.
+unsetopt share_history
+setopt inc_append_history
+
+# oh-my-zsh's history.zsh raises HISTSIZE to 50000 and only touches these when
+# they are unset/smaller, so restate our own values *after* it has been loaded.
+HISTSIZE=10000
+SAVEHIST=50000
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ${ZDOTDIR}/.p10k.zsh ]] || source ${ZDOTDIR}/.p10k.zsh
 
