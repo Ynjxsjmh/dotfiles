@@ -194,6 +194,26 @@ To pickup polybar color, you mainly need to design the bar's background and fore
 - [[https://github.com/Wallkerock/X-setup/][Wallkerock/X-setup]]
 - [[https://github.com/Yucklys/polybar-nord-theme][Yucklys/polybar-nord-theme]]
 
+** pi
+
+[[https://github.com/earendil-works/pi][pi]] coding agent. The agent dir is pinned to =~/.config/pi= by =.profile=, so pi never writes into =$HOME= directly.
+
+=keybindings.json= is stowed. pi already defaults to Emacs editing keys (=C-b=, =C-f=, =C-a=, =C-e=, =C-k=, =C-u=, =C-w=, =C-y=, =C-d=) but ships =C-p= as =app.model.cycleForward= and =C-n= as the named-session filter of the =/resume= picker, so the two history keys are restored here and model cycling is left unbound. Keys are matched per context: =C-p= still toggles path display in =/resume= and provider selection in =/scoped-models=. Run =/reload= inside pi to apply.
+
+=settings.json= is deliberately *not* stowed. It mixes portable config with machine state that pi rewrites on its own: =lastChangelogVersion= on every upgrade, an install-telemetry ping when that key is missing, scoped model configuration on =C-s=, and the package list on install. A stow symlink turns every one of those writes into a commit here, so the file stays local. What it needs to contain:
+
+#+BEGIN_SRC json
+{
+  "theme": "current",
+  "themes": ["~/.config/theme/current"],
+  "packages": ["git:https://github.com/hasit/pi-community-themes@v0.5.0"]
+}
+#+END_SRC
+
+=themes= is what lets the =theme= package recolour pi together with the terminals; =pi.json= in each =theme/.config/theme/<名字>/= is a pi theme whose =name= is fixed to =current=; see [[*themes]]. On a new machine write that file and run =pi install git:https://github.com/hasit/pi-community-themes=.
+
+Also local, never committed: =auth.json= and =models.json= (API keys), =sessions/=, =git/= (package clones), =models-store.json=, and =skills/= (symlinks installed by a skill manager).
+
 ** terminator
 
 Documentation for all of Terminator's keybindings and config options in man pages is included in the source/packages. See:

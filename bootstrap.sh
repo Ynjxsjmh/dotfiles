@@ -52,6 +52,7 @@ backup_conflicting_file() {
 backup_conflicting_file "$repo_root/home/.profile" "$HOME/.profile"
 backup_conflicting_file "$repo_root/home/.zshenv" "$HOME/.zshenv"
 backup_conflicting_file "$repo_root/home/.labelmerc" "$HOME/.labelmerc"
+backup_conflicting_file "$repo_root/config/.config/pi/keybindings.json" "$HOME/.config/pi/keybindings.json"
 
 if [ "${ID:-}" = "arch" ] || [[ " ${ID_LIKE:-} " == *" arch "* ]]; then
   backup_conflicting_file "$repo_root/config-arch/.config/zsh/distro-arch.zsh" "$HOME/.config/zsh/distro-arch.zsh"
