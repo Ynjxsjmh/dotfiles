@@ -5,6 +5,11 @@ if ! is-distro-debian-like; then
   return
 fi
 
+if [[ -r /opt/ros/noetic/setup.zsh ]]; then
+  source /opt/ros/noetic/setup.zsh
+fi
+
+
 alias acs='apt-cache search'
 alias acsh='apt-cache show'
 alias acp='apt-cache policy'
