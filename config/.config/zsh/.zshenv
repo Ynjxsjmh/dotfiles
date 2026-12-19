@@ -22,3 +22,5 @@ function is-os-freebsd() { [[ "${OS_TYPE}" == "FreeBSD" ]]; }
 
 function is-distro-arch() { [[ "${DISTRO_TYPE}" == 'arch' ]]; }
 function is-distro-debian() { [[ "${DISTRO_TYPE}" == 'debian' ]]; }
+function is-distro-ubuntu() { [[ "${DISTRO_TYPE}" == 'ubuntu' ]]; }
+function is-distro-debian-like() { is-distro-debian || is-distro-ubuntu; }

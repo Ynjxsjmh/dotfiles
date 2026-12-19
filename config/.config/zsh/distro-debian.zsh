@@ -1,7 +1,7 @@
 
 # Debian stuff
 
-if ! is-distro-debian; then
+if ! is-distro-debian-like; then
   return
 fi
 
