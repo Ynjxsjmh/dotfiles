@@ -3,7 +3,6 @@ set -euo pipefail
 
 output="${DOTFILES_UBUNTU_SOURCES_OUTPUT:-/etc/apt/sources.list}"
 timestamp="${DOTFILES_BOOTSTRAP_TIMESTAMP:-$(date +%Y%m%d%H%M%S)}"
-backup_dir="${DOTFILES_UBUNTU_SOURCES_BACKUP_DIR:-}"
 script_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
 
 if [ "$(id -u)" -ne 0 ] && [[ "$output" == /etc/* ]]; then
@@ -11,7 +10,6 @@ if [ "$(id -u)" -ne 0 ] && [[ "$output" == /etc/* ]]; then
     exec sudo env \
       DOTFILES_BOOTSTRAP_TIMESTAMP="$timestamp" \
       DOTFILES_UBUNTU_SOURCES_OUTPUT="$output" \
-      DOTFILES_UBUNTU_SOURCES_BACKUP_DIR="$backup_dir" \
       "$script_path"
   fi
   echo "sudo is required to write $output" >&2
@@ -29,13 +27,12 @@ load_os_release() {
 }
 
 backup_path_for() {
-  local base_dir="$1"
-  local rel="$2"
-  local candidate="$base_dir/$rel"
+  local file="$1"
+  local candidate="${file}.bak.${timestamp}"
   local n=1
 
   while [ -e "$candidate" ] || [ -L "$candidate" ]; do
-    candidate="$base_dir/$rel.$n"
+    candidate="${file}.bak.${timestamp}.${n}"
     n=$((n + 1))
   done
 
@@ -44,11 +41,9 @@ backup_path_for() {
 
 backup_existing() {
   local file="$1"
-  local rel="$2"
   local path
 
-  path="$(backup_path_for "$backup_dir" "$rel")"
-  mkdir -p "$(dirname "$path")"
+  path="$(backup_path_for "$file")"
   mv "$file" "$path"
   printf 'Backed up %s -> %s\n' "$file" "$path"
 }
@@ -69,7 +64,7 @@ EOF_SOURCES
 }
 
 main() {
-  local codename archive_uri security_uri arch tmp expected
+  local codename archive_uri security_uri arch tmp
 
   load_os_release
   codename="${VERSION_CODENAME:-${UBUNTU_CODENAME:-}}"
@@ -95,17 +90,6 @@ main() {
       ;;
   esac
 
-  if [ -z "$backup_dir" ]; then
-    case "$output" in
-      /etc/apt/sources.list)
-        backup_dir="/etc/dotfiles-backup/$timestamp"
-        ;;
-      *)
-        backup_dir="$(dirname "$output")/dotfiles-backup/$timestamp"
-        ;;
-    esac
-  fi
-
   tmp="$(mktemp)"
   generate_sources "$codename" "$archive_uri" "$security_uri" > "$tmp"
 
@@ -116,8 +100,7 @@ main() {
   fi
 
   if [ -e "$output" ] || [ -L "$output" ]; then
-    expected="apt/sources.list"
-    backup_existing "$output" "$expected"
+    backup_existing "$output"
   else
     mkdir -p "$(dirname "$output")"
   fi
