@@ -7,6 +7,4 @@ fi
 export _SOURCED_ZSH_ZPROFILE='yes'
 
 
-# Load common functions by absolute path to avoid searching every entry in $fpath.
-autoload "${ZDOTDIR}/functions/external-command-exists"
-autoload "${ZDOTDIR}/functions/extract "
+# Common functions are loaded from .zshenv for login and non-login shells.

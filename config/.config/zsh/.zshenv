@@ -1,10 +1,10 @@
 #!/bin/zsh
 
-# The display manager sources ~/.profile so we should never hit this.
-# Keep it just in case.
-if [[ "${_SOURCED_PROFILE}" != 'yes' ]]; then
+fpath=("${ZDOTDIR}/functions" $fpath)
+autoload -Uz external-command-exists
+autoload -Uz extract
+
   emulate sh -c ". ${HOME}/.profile"
-fi
 
 # Since the terminal emulator defaults to a non-login shell, we will rarely load
 # .zprofile at login. Load it here as a backup.
