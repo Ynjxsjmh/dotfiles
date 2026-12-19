@@ -34,3 +34,7 @@ source "${ZDOTDIR}/plugins/plugins-config"
 source "${ZDOTDIR}/aliases.zsh"
 source "${ZDOTDIR}/distro-debian.zsh"
 source "${ZDOTDIR}/distro-arch.zsh"
+
+if external-command-exists zoxide; then
+  eval "$(zoxide init zsh)"
+fi

@@ -1,10 +1,13 @@
 #!/bin/zsh
 
+typeset -U path PATH
+path=("${HOME}/.local/bin" $path)
+
 fpath=("${ZDOTDIR}/functions" $fpath)
 autoload -Uz external-command-exists
 autoload -Uz extract
 
-  emulate sh -c ". ${HOME}/.profile"
+emulate sh -c ". ${HOME}/.profile"
 
 # Since the terminal emulator defaults to a non-login shell, we will rarely load
 # .zprofile at login. Load it here as a backup.
