@@ -31,8 +31,6 @@ alias ssh='TERM=xterm-256color ssh'
 # \unzip -O gbk
 alias unzip='unar'
 
-alias rm='echo "This is not the command you are looking for."; false'
-
 unalias gl
 alias gl='git log --pretty="%C(cyan)%ad %C(yellow)%h %C(cyan)%d %Creset%s" --date-order --graph --date=iso'
 alias gla='git log --pretty="%C(cyan)%ad %C(red)%aN %C(yellow)%h %C(cyan)%d %Creset%s" --date-order --graph --date=iso'
