@@ -325,6 +325,21 @@ unbind '"'
 bind \ split-window -h
 #+END_SRC
 
+*** Common Usage
+**** Copy text
+
+To copy text in window, you can use Shift+Left Mouse to select a range of text, then use Shift+Right Mouse to trigger the copy menu.
+
+**** Recover session after reboot
+
+Make sure  =tmux-resurrect= is installed via TPM in ~=~/.tmux/plugins/~ folder. Then you can use:
+- prefix + Ctrl-s - manually save before shutting down. It will show =Tmux environment saved!= in tmux status bar.
+- prefix + Ctrl-r - restore the next time starting up tmux. It will show =Tmux restore complete!= in tmux status bar.
+
+If it is your first installed, use =tmux source ~/.config/tmux/.tmux.conf= to reload tmux config.
+
+You can use =find "$HOME" -type f -name 'tmux_resurrect_*.txt' 2>/dev/null= to find where the configuration is saved.
+
 ** xkeysnail
 
 [[https://web.archive.org/web/20181111222712/https://mdickens.me/typing/letter_frequency.html][Letter Frequency]] lists punctuation frequency
