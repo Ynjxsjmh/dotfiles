@@ -38,6 +38,7 @@
 | codex | `config/.config/codex/dotfiles.config.toml`（profile，运行时 `config.toml` 不 stow） | `codex.conf`（`CODEX_THEME=<内置主题名>`） | zsh `codex()` 读 `~/.config/theme/current/codex.conf` → `codex --profile dotfiles -c tui.theme="..."` | 重启 codex |
 | gnome-terminal | 无文件（gsettings） | `gnome-terminal.conf`（`GT_BG/GT_FG/GT_PALETTE` 或 `GT_USE_THEME_COLORS`） | `apply.sh` 写 gsettings | 新开窗口 |
 | herdr | `config/.config/herdr/dotfiles.config.toml`（受管非主题配置；运行时 `config.toml` 不 stow） | `herdr.toml`（`[theme]` 和颜色） | `apply-herdr.sh` 用底和色生成运行配置 | `herdr server reload-config`；已连接客户端可在菜单点 `reload config` |
+| mpv | `config/.config/mpv/{mpv.conf,input.conf,scripts/}`（设置 + 键位 + 脚本） | 无（mpv 不参与主题切换） | — | 重启 mpv |
 
 - **环境变量**在 `home/.profile`：`CODEX_HOME="$HOME/.config/codex"`、`PI_CODING_AGENT_DIR="$HOME/.config/pi"`
   —— 让这两个 App 的配置也落在 `~/.config`，`~` 下不再有 `.codex` / `.pi`。
