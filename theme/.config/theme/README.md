@@ -14,3 +14,5 @@ theme — 终端与 TUI 配色统一切换
 用法：theme [名字|current]
 
 theme 管可变的色，config 管不变的底
+
+维护指南（给 agent）：仓库根 AGENTS.md
